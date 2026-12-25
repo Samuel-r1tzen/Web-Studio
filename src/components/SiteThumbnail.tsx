@@ -66,9 +66,7 @@ export function SiteThumbnail({
         >
           <div className="flex items-center gap-2 font-jetbrains text-xs text-[#a8adb6]">
             <Globe className="w-3.5 h-3.5 shrink-0" style={{ color: site.accentColor }} />
-            <span className="truncate">
-              {safeUrl ? safeUrl.replace(/^https?:\/\//, '') : site.title}
-            </span>
+            <span className="truncate">{site.category}</span>
           </div>
           <div>
             <p className="font-archivo-wide text-2xl sm:text-3xl text-[#f4f5f7] leading-tight tracking-[-0.01em]">
@@ -98,11 +96,7 @@ export function SiteThumbnail({
         >
           <div className="flex items-center gap-2 font-jetbrains text-[11px] text-[#6a707b]">
             <Globe className="w-3.5 h-3.5" style={{ color: site.accentColor }} />
-            <span className="truncate">
-              {safeUrl
-                ? safeUrl.replace(/^https?:\/\//, '')
-                : site.title || 'Loading preview'}
-            </span>
+            <span className="truncate">{site.title || 'Loading preview'}</span>
           </div>
           <div className="space-y-2.5">
             <div className="h-5 w-1/2 rounded-sm bg-[#1b2029]" />

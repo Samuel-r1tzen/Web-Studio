@@ -36,10 +36,6 @@ export function WebsiteCard({
   const aspectClass = overrideAspect || ASPECT_CLASSES[appearance.aspectRatio];
   const surfaceClass = SURFACE_CLASSES[appearance.surfaceStyle];
 
-  const displayAddress =
-    site.hostingMode === 'url' && site.externalUrl
-      ? site.externalUrl.replace(/^https?:\/\//, '')
-      : site.title;
 
   return (
     <article
@@ -55,16 +51,7 @@ export function WebsiteCard({
       }
       onClick={onClick}
     >
-      {/* Minimal Browser Frame Header */}
-      <div className="flex items-center justify-between gap-3 px-4 py-2.5 bg-[#0c0e12] border-b border-[#262a32]">
-        <span className="font-jetbrains text-[11px] text-[#6a707b] truncate">
-          {displayAddress}
-        </span>
-        <span className="inline-flex items-center gap-1 font-jetbrains text-[11px] text-[#a8adb6] group-hover:text-[#7ea2ea] transition-colors shrink-0">
-          View site
-          <ArrowUpRight className="w-3 h-3" />
-        </span>
-      </div>
+ 
 
       {/* Live Preview or Stylized Cover */}
       <SiteThumbnail site={site} aspectClass={aspectClass} />
@@ -72,21 +59,27 @@ export function WebsiteCard({
       {/* Card Body — Zero-Pill Unboxed Metadata */}
       <div className="flex-1 flex flex-col justify-between p-5 sm:p-6">
         <div>
-          <p className="font-jetbrains text-xs text-[#a8adb6]">
-            <span>{site.category}</span>
-            <span className="mx-2 text-[#6a707b]" aria-hidden="true">
-              ·
+          <div className="flex items-center justify-between gap-3">
+            <p className="font-jetbrains text-xs text-[#a8adb6] truncate">
+              <span>{site.category}</span>
+              <span className="mx-2 text-[#6a707b]" aria-hidden="true">
+                ·
+              </span>
+              <span className="tabular-nums">{site.year}</span>
+              {appearance.showClient && site.client && (
+                <>
+                  <span className="mx-2 text-[#6a707b]" aria-hidden="true">
+                    ·
+                  </span>
+                  <span>{site.client}</span>
+                </>
+              )}
+            </p>
+            <span className="inline-flex items-center gap-1 font-jetbrains text-[11px] text-[#a8adb6] group-hover:text-[#7ea2ea] transition-colors shrink-0">
+              View site
+              <ArrowUpRight className="w-3 h-3" />
             </span>
-            <span className="tabular-nums">{site.year}</span>
-            {appearance.showClient && site.client && (
-              <>
-                <span className="mx-2 text-[#6a707b]" aria-hidden="true">
-                  ·
-                </span>
-                <span>{site.client}</span>
-              </>
-            )}
-          </p>
+          </div>
 
           <h3 className="mt-2.5 font-archivo-wide text-xl sm:text-2xl text-[#f4f5f7] tracking-[-0.01em] transition-colors">
             <span className="group-hover:text-[#7ea2ea] transition-colors">

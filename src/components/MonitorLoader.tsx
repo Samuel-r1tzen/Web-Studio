@@ -188,11 +188,6 @@ export function IntroLoader({ visible, onComplete, replayKey }: IntroLoaderProps
 
   if (!visible) return null;
 
-  const handleSkip = () => {
-    setExiting(true);
-    window.setTimeout(onComplete, 260);
-  };
-
   return (
     <div
       className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#02040a] transition-opacity duration-500 ${
@@ -222,13 +217,7 @@ export function IntroLoader({ visible, onComplete, replayKey }: IntroLoaderProps
         </div>
       </div>
 
-      <button
-        type="button"
-        onClick={handleSkip}
-        className="font-jetbrains text-xs text-[#a8adb6] hover:text-[#f4f5f7] border border-[#262a32] hover:border-[#5b8def] bg-[#0c0e12]/80 px-4 py-2 rounded-md transition-colors fixed bottom-6 right-6 cursor-pointer whitespace-nowrap"
-      >
-        Skip intro
-      </button>
+      
     </div>
   );
 }
