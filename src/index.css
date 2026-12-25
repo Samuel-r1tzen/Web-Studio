@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+@theme {
+  --color-main-black: #05060a;
+  --color-scene-black: #0c0e12;
+  --color-dark-grey: #14171c;
+  --color-mid-dark-grey: #262a32;
+  --color-grey: #6a707b;
+  --color-light-grey: #a8adb6;
+  --color-studio-white: #f4f5f7;
+  --color-accent-blue: #1b4aa8;
+  --color-deep-navy: #0a2559;
+  --color-tint-blue: #7ea2ea;
+  --color-dot-blue: #5b8def;
+
+  --font-display: "Archivo", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #05060a;
+    color: #f4f5f7;
+    scroll-behavior: smooth;
+    font-family: var(--font-display);
+  }
+
+  body {
+    background-color: #05060a;
+    color: #f4f5f7;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid #5b8def;
+    outline-offset: 2px;
+  }
+}
+
+/* Archivo Variable Font Presets */
+.font-archivo-wide {
+  font-family: "Archivo", system-ui, sans-serif;
+  font-weight: 900;
+  font-variation-settings: "wdth" 125, "wght" 900;
+  font-stretch: 125%;
+  letter-spacing: -0.01em;
+}
+
+.font-archivo-intro {
+  font-family: "Archivo", system-ui, sans-serif;
+  font-weight: 800;
+  font-variation-settings: "wdth" 100, "wght" 800;
+  font-stretch: 100%;
+  letter-spacing: -0.02em;
+}
+
+.font-archivo-body {
+  font-family: "Archivo", system-ui, sans-serif;
+  font-variation-settings: "wdth" 100;
+  font-stretch: 100%;
+}
+
+.font-jetbrains {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Deep navy profile picture glow */
+.studio-profile-glow {
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(10, 37, 89, 0.92) 0%,
+    rgba(27, 74, 168, 0.28) 38%,
+    rgba(10, 37, 89, 0) 70%
+  );
+}
+
+/* Subtle architectural dot/grid backdrop */
+.studio-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Typing cursor blink for the Samuel Robert name tag */
+@keyframes caretBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.studio-caret {
+  animation: caretBlink 0.95s step-end infinite;
+}
+
+/* Top-nav staggered tiling-up transition (excludes logo click) */
+@keyframes studioTileUp {
+  0% {
+    transform: translate3d(0, 102%, 0);
+  }
+  38% {
+    transform: translate3d(0, 0%, 0);
+  }
+  60% {
+    transform: translate3d(0, 0%, 0);
+  }
+  100% {
+    transform: translate3d(0, -102%, 0);
+  }
+}
+
+.studio-tile-up {
+  transform: translate3d(0, 102%, 0);
+  animation: studioTileUp 0.64s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+  will-change: transform;
+}
+
+/* About section subtle top cobalt glow matching attached About page */
+.about-section-glow {
+  background: radial-gradient(
+    60% 420px at 50% 0%,
+    rgba(27, 74, 168, 0.34),
+    transparent
+  );
+}
+
+/* =========================================================
+   Build Monitor Icon Animation (user-specified SVG loader)
+   ========================================================= */
+.monitor-loader-svg .ring,
+.monitor-loader-svg .frame,
+.monitor-loader-svg .divider,
+.monitor-loader-svg .neck,
+.monitor-loader-svg .base {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.monitor-loader-svg .base-bg {
+  opacity: 0;
+  animation: mlFadeIn 0.6s ease 0.1s forwards;
+}
+
+.monitor-loader-svg .circle-fill {
+  opacity: 0;
+  animation: mlFadeIn 0.8s ease 0.25s forwards;
+}
+
+.monitor-loader-svg .grid {
+  opacity: 0;
+  animation: mlFadeIn 0.9s ease 0.55s forwards;
+}
+
+.monitor-loader-svg .ring {
+  animation:
+    mlDraw 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards,
+    mlRingPulse 3s ease-in-out 3s infinite;
+}
+
+.monitor-loader-svg .frame {
+  animation: mlDraw 1.25s cubic-bezier(0.65, 0, 0.35, 1) 0.85s forwards;
+}
+
+.monitor-loader-svg .divider {
+  animation: mlDraw 0.55s ease 1.8s forwards;
+}
+
+.monitor-loader-svg .dot {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  animation: mlPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1.95s forwards;
+}
+
+.monitor-loader-svg .neck {
+  animation: mlDraw 0.45s ease 2.15s forwards;
+}
+
+.monitor-loader-svg .base {
+  animation: mlDraw 0.55s ease 2.4s forwards;
+}
+
+.monitor-loader-svg .scan {
+  opacity: 0;
+  animation: mlScan 2.8s cubic-bezier(0.4, 0, 0.2, 1) 3s infinite;
+}
+
+@keyframes mlFadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mlDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes mlPop {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes mlRingPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.25));
+    stroke-opacity: 0.92;
+  }
+  50% {
+    filter: drop-shadow(0 0 16px rgba(110, 168, 255, 0.65));
+    stroke-opacity: 1;
+  }
+}
+
+@keyframes mlScan {
+  0% {
+    transform: translateY(-70px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(310px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .monitor-loader-svg .base-bg,
+  .monitor-loader-svg .circle-fill,
+  .monitor-loader-svg .grid,
+  .monitor-loader-svg .dot {
+    opacity: 1 !important;
+    transform: scale(1) !important;
+    animation: none !important;
+  }
+
+  .monitor-loader-svg .ring,
+  .monitor-loader-svg .frame,
+  .monitor-loader-svg .divider,
+  .monitor-loader-svg .neck,
+  .monitor-loader-svg .base {
+    stroke-dashoffset: 0 !important;
+    animation: none !important;
+  }
+
+  .monitor-loader-svg .scan {
+    display: none;
+  }
+
+  .studio-caret {
+    animation: none !important;
+  }
+
+  .studio-tile-up {
+    display: none !important;
+  }
+}

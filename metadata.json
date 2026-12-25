@@ -1,0 +1,6 @@
+{
+  "name": "The Web Studio by Samuel Robert",
+  "description": "A curated collection and live archive of websites designed by Samuel Robert (Samuel Studios).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
